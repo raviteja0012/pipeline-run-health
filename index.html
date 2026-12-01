@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Run Health</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Pipeline Run Health</h1>
+      <p>Spot failed runs, slow pipelines and missed duration targets.</p>
+    </div>
+  </header>
+  <main class="container">
+    <form id="filters" aria-label="Run filters">
+      <label>Pipeline<select id="pipeline"><option value="">All pipelines</option></select></label>
+      <label>From<input id="from" type="date"></label>
+      <label>Through<input id="through" type="date"></label>
+      <button id="reset" type="button">Reset filters</button>
+    </form>
+    <p id="scope" role="status">Loading the synthetic run dataset…</p>
+    <div id="results" hidden>
+      <dl class="metrics">
+        <div><dt>Runs</dt><dd id="count"></dd></div>
+        <div><dt>Success rate</dt><dd id="success"></dd></div>
+        <div><dt>Median duration</dt><dd id="median"></dd></div>
+        <div><dt>Over duration target</dt><dd id="late"></dd></div>
+      </dl>
+      <div class="charts">
+        <section aria-labelledby="history-title">
+          <h2 id="history-title">Runs by day</h2>
+          <ul class="legend" aria-label="Chart legend"><li>Success</li><li>Failed</li></ul>
+          <ul id="days" class="bars"></ul>
+        </section>
+        <section aria-labelledby="target-title">
+          <h2 id="target-title">Duration target by pipeline</h2>
+          <p class="caption">Runs exceeding the target, as a share of all runs in that pipeline.</p>
+          <ul id="pipelines" class="bars"></ul>
+        </section>
+      </div>
+      <section aria-labelledby="detail-title">
+        <h2 id="detail-title">Run details</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date (UTC)</th><th>Pipeline</th><th>Status</th><th>Duration</th><th>Target</th></tr></thead>
+            <tbody id="runs"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <p class="source">Synthetic fixture. All durations are in minutes.</p>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
